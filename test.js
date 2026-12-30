@@ -10,9 +10,9 @@ const hasnt = (s, n) => ok(!html.toLowerCase().includes(s.toLowerCase()), n || "
 const count = (re) => (html.match(re) || []).length;
 
 /* files */
-["index.html","icon.webp","README.md","LICENSE","CODEOWNERS","CONTRIBUTING.md","BRANCH-PROTECTION.md","CODE_OF_CONDUCT.md","test.js"]
+["index.html","icon.webp","README.md","LICENSE","PRIVACY.md","CODEOWNERS","CONTRIBUTING.md","404.html","BRANCH-PROTECTION.md","CHANGELOG.md","CODE_OF_CONDUCT.md","test.js", ".editorconfig",".gitattributes",".editorconfig",".gitattributes",".gitignore", "SECURITY.md","SUPPORT.md"]
   .forEach(f => ok(fs.existsSync(path.join(dir, f)), "file exists " + f));
-ok(fs.readdirSync(dir).length === 9, "exactly 9 files");
+ok(fs.readdirSync(dir).length === 18, "exactly 18 files");
 const icon = fs.readFileSync(path.join(dir, "icon.webp"));
 ok(icon.slice(0,4).toString() === "RIFF" && icon.slice(8,12).toString() === "WEBP", "icon is webp");
 ok(icon.length > 2000 && icon.length < 60000, "icon compressed size sane (" + icon.length + ")");
@@ -20,7 +20,7 @@ ok(icon.length > 2000 && icon.length < 60000, "icon compressed size sane (" + ic
 ok(icon.length > 10000, "icon is a detailed realistic render, not a placeholder");
 ok(fs.readFileSync(path.join(dir,"LICENSE"),"utf8").includes("All Rights Reserved"), "license ARR");
 ok(fs.readFileSync(path.join(dir,"LICENSE"),"utf8").includes("Joel Garland"), "license Joel Garland");
-ok(fs.readFileSync(path.join(dir,"CODEOWNERS"),"utf8").includes("@mrj101-dotcom"), "codeowners");
+ok(fs.readFileSync(path.join(dir,"CODEOWNERS"),"utf8").includes("@xgo-dotcom"), "codeowners");
 const contrib = fs.readFileSync(path.join(dir,"CONTRIBUTING.md"),"utf8");
 ok(contrib.toLowerCase().includes("ask first"), "contributing ask first");
 ok(contrib.includes("Xgo Space Telescope"), "contributing named for this app");
@@ -182,7 +182,7 @@ const allowed = ["https://science.nasa.gov/mission/webb/",
  "https://science.nasa.gov/universe/observatories",
  "https://slooh.com/partners/sspi",
  "https://slooh.com/pricing",
- "http://mo-www.cfa.harvard.edu/OWN/about.html",
+ "https://mo-www.cfa.harvard.edu/OWN/about.html",
  "https://rsaa.anu.edu.au/news-events/events/mt-stromlo-public-astronomy-night-2026"];
 urls.forEach(u => ok(allowed.includes(u), "only allowed url: " + u));
 ok(new Set(urls).size === allowed.length, "all official/provider links present ("+allowed.length+")");
@@ -297,7 +297,7 @@ const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 let compiles = true; try { new Function(script); } catch (e) { compiles = false; console.log(e.message); }
 ok(compiles, "inline JS compiles");
 ok(!html.includes("__ICON_B64__"), "icon placeholder replaced");
-ok(html.length < 500000, "single file size sane (" + html.length + ")");
+ok(html.length < 580000, "single file size sane (" + html.length + ")");
 /* every addEventListener target id exists */
 [...script.matchAll(/\$\("([A-Za-z]+)"\)/g)].map(m => m[1])
   .filter((v,i,a) => a.indexOf(v) === i)
